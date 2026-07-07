@@ -17,19 +17,19 @@ const statusBadge: Record<Meeting['status'], { label: string; cls: string }> = {
 };
 
 const Clock = () => {
-  // Start as null and set the time only after mount, so the server-rendered
-  // HTML and the first client render match (avoids React hydration errors).
-  const [now, setNow] = useState<Date | null>(null);
+  const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    setNow(new Date());
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
   return (
     <div className="flex h-44 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-zoom-blue to-[#2D8CFF] text-white">
-      <h1 className="text-5xl font-semibold tracking-tight tabular-nums">
+      <h1
+        className="text-5xl font-semibold tracking-tight tabular-nums"
+        suppressHydrationWarning
+      >
         {now
           ? now.toLocaleTimeString(undefined, {
               hour: '2-digit',
@@ -37,7 +37,7 @@ const Clock = () => {
             })
           : '--:--'}
       </h1>
-      <p className="mt-1 text-sm text-white/85">
+      <p className="mt-1 text-sm text-white/85" suppressHydrationWarning>
         {now ? now.toLocaleDateString(undefined, { dateStyle: 'full' }) : ' '}
       </p>
     </div>
@@ -180,7 +180,7 @@ const Home = () => {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-stretch gap-6 md:grid-cols-2">
         {/* Quick actions — centered inside a card that balances the right column */}
         <div className="flex flex-col items-center justify-center gap-7 rounded-2xl border border-zoom-border bg-white p-8 shadow-sm">
           <div className="text-center">

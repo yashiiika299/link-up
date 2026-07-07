@@ -54,26 +54,34 @@ body {
 
 /* Presenter's own screen-share tile: shrink Stream's full-screen
    "You are presenting" overlay into a floating Zoom-style pill so the
-   presenter can still see exactly what participants see. */
+   presenter can still see exactly what participants see.
+   !important is required because Stream's stylesheet is imported after
+   globals.css, so its full-size (width/height:100%, centered) rule would
+   otherwise win the cascade. */
 .str-video__screen-share-overlay {
-  inset: auto;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: auto;
-  height: auto;
-  flex-direction: row;
-  gap: 12px;
-  background: rgba(0, 0, 0, 0.75);
+  inset: auto !important;
+  top: 12px !important;
+  left: 50% !important;
+  bottom: auto !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: calc(100% - 24px);
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: rgba(0, 0, 0, 0.75) !important;
   backdrop-filter: blur(4px);
-  padding: 8px 10px 8px 16px;
-  border-radius: 9999px;
+  padding: 8px 10px 8px 16px !important;
+  border-radius: 9999px !important;
   z-index: 5;
+  pointer-events: none; /* let clicks pass to the shared content; button re-enables below */
 }
 
 .str-video__screen-share-overlay > .str-video__icon {
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 1.1rem !important;
+  height: 1.1rem !important;
 }
 
 .str-video__screen-share-overlay .str-video__screen-share-overlay__title {
@@ -82,13 +90,14 @@ body {
 }
 
 .str-video__screen-share-overlay .str-video__screen-share-overlay__button {
-  background: #e02828;
-  color: #fff;
-  border: none;
-  border-radius: 9999px;
-  padding: 6px 14px;
-  font-size: 0.8rem;
+  background: #e02828 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  padding: 6px 14px !important;
+  font-size: 0.8rem !important;
   cursor: pointer;
+  pointer-events: auto; /* re-enable clicks on the Stop Sharing button */
 }
 
 .str-video__screen-share-overlay .str-video__screen-share-overlay__button:hover {
