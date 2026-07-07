@@ -43,3 +43,5 @@ __pycache__/
 
 # local editor/agent tooling
 .claude/
+.vercel
+.env*

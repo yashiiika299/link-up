@@ -17,20 +17,28 @@ const statusBadge: Record<Meeting['status'], { label: string; cls: string }> = {
 };
 
 const Clock = () => {
-  const [now, setNow] = useState(new Date());
+  // Start as null and set the time only after mount, so the server-rendered
+  // HTML and the first client render match (avoids React hydration errors).
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
+    setNow(new Date());
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
   return (
     <div className="flex h-44 flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-zoom-blue to-[#2D8CFF] text-white">
-      <h1 className="text-5xl font-semibold tracking-tight">
-        {now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
+      <h1 className="text-5xl font-semibold tracking-tight tabular-nums">
+        {now
+          ? now.toLocaleTimeString(undefined, {
+              hour: '2-digit',
+              minute: '2-digit',
+            })
+          : '--:--'}
       </h1>
       <p className="mt-1 text-sm text-white/85">
-        {now.toLocaleDateString(undefined, { dateStyle: 'full' })}
+        {now ? now.toLocaleDateString(undefined, { dateStyle: 'full' }) : ' '}
       </p>
     </div>
   );
@@ -58,12 +66,15 @@ const UpcomingPanel = ({ meetings }: { meetings: Meeting[] }) => {
       ) : (
         <ul className="divide-y divide-zoom-border border-t border-zoom-border">
           {next.map((meeting) => (
-            <li key={meeting.id} className="flex items-center gap-3 px-5 py-3.5">
+            <li
+              key={meeting.id}
+              className="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-center sm:gap-3"
+            >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-zoom-text">
                   {meeting.title}
                 </p>
-                <p className="text-xs text-zoom-sub">
+                <p className="truncate text-xs text-zoom-sub">
                   {new Date(meeting.scheduled_at!).toLocaleString(undefined, {
                     weekday: 'short',
                     month: 'short',
@@ -77,7 +88,7 @@ const UpcomingPanel = ({ meetings }: { meetings: Meeting[] }) => {
               </div>
               <button
                 onClick={() => router.push(`/meeting/${meeting.code}`)}
-                className="rounded-md bg-zoom-blue px-4 py-1.5 text-sm font-medium text-white hover:bg-zoom-blue-hover"
+                className="shrink-0 self-end rounded-md bg-zoom-blue px-4 py-1.5 text-sm font-medium text-white hover:bg-zoom-blue-hover sm:self-auto"
               >
                 Start
               </button>
@@ -106,43 +117,49 @@ const RecentMeetings = ({ meetings }: { meetings: Meeting[] }) => {
             return (
               <li
                 key={meeting.id}
-                className="flex items-center gap-4 px-5 py-3.5 hover:bg-zoom-bg"
+                className="flex flex-col gap-3 px-5 py-3.5 hover:bg-zoom-bg sm:flex-row sm:items-center sm:gap-4"
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-zoom-blue-light">
-                  <Video className="size-5 text-zoom-blue" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-zoom-text">
-                    {meeting.title}
-                  </p>
-                  <p className="text-xs text-zoom-sub">
-                    ID: {formatMeetingId(meeting.code)} ·{' '}
-                    {new Date(
-                      meeting.started_at ?? meeting.scheduled_at ?? meeting.created_at,
-                    ).toLocaleString(undefined, {
-                      month: 'short',
-                      day: 'numeric',
-                      hour: 'numeric',
-                      minute: '2-digit',
-                    })}
-                  </p>
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-zoom-blue-light">
+                    <Video className="size-5 text-zoom-blue" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-zoom-text">
+                      {meeting.title}
+                    </p>
+                    <p className="truncate text-xs text-zoom-sub">
+                      ID: {formatMeetingId(meeting.code)}
+                    </p>
+                    <p className="truncate text-xs text-zoom-sub">
+                      {new Date(
+                        meeting.started_at ?? meeting.scheduled_at ?? meeting.created_at,
+                      ).toLocaleString(undefined, {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: 'numeric',
+                        minute: '2-digit',
+                      })}
+                    </p>
+                  </div>
                 </div>
-                <span
-                  className={cn(
-                    'rounded-full px-2.5 py-0.5 text-xs font-medium',
-                    badge.cls,
-                  )}
-                >
-                  {badge.label}
-                </span>
-                {meeting.status !== 'ended' && (
-                  <button
-                    onClick={() => router.push(`/meeting/${meeting.code}`)}
-                    className="rounded-md border border-zoom-blue px-4 py-1.5 text-sm font-medium text-zoom-blue hover:bg-zoom-blue-light"
+                <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
+                  <span
+                    className={cn(
+                      'rounded-full px-2.5 py-0.5 text-xs font-medium',
+                      badge.cls,
+                    )}
                   >
-                    Join
-                  </button>
-                )}
+                    {badge.label}
+                  </span>
+                  {meeting.status !== 'ended' && (
+                    <button
+                      onClick={() => router.push(`/meeting/${meeting.code}`)}
+                      className="rounded-md border border-zoom-blue px-4 py-1.5 text-sm font-medium text-zoom-blue hover:bg-zoom-blue-light"
+                    >
+                      Join
+                    </button>
+                  )}
+                </div>
               </li>
             );
           })}
