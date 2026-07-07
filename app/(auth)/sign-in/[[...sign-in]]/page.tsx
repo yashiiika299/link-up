@@ -1,12 +1,5 @@
-import { SignIn } from '@clerk/nextjs'
-import React from 'react'
+import { SignIn } from '@clerk/nextjs';
 
-const SignInPage = () => {
-  return (
-    <main className='flex h-screen w-full items-center justify-center'>
-        <SignIn/>
-    </main>
-  )
-}
+const SignInPage = () => <SignIn />;
 
-export default SignInPage
+export default SignInPage;

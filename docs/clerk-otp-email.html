@@ -1,0 +1,79 @@
+<!--
+  Link-Up — verification code (OTP) email template for Clerk.
+
+  How to install:
+  1. Open https://dashboard.clerk.com → your app → Customization → Emails.
+  2. Choose the "Verification code" template → Edit.
+  3. Set Subject to:  {{otp_code}} is your Link-Up verification code
+  4. Switch the body editor to HTML/source mode and paste everything below
+     (from <table> to </table>). Save & send yourself a test email.
+
+  Clerk fills the {{otp_code}}, {{requested_at}} and {{app.name}} variables.
+  All styles are inline (email-client safe: Gmail, Outlook, Apple Mail).
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f6f9;padding:40px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <tr>
+    <td align="center">
+      <table role="presentation" width="440" cellpadding="0" cellspacing="0" border="0" style="max-width:440px;width:100%;">
+
+        <!-- Brand header -->
+        <tr>
+          <td align="center" style="padding-bottom:24px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="background-color:#0E72ED;border-radius:12px;width:40px;height:40px;text-align:center;vertical-align:middle;font-size:20px;line-height:40px;">&#127909;</td>
+                <td style="padding-left:10px;font-size:24px;font-weight:700;color:#0E72ED;letter-spacing:-0.5px;">Link-Up</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Card -->
+        <tr>
+          <td style="background-color:#ffffff;border-radius:16px;padding:40px 36px;box-shadow:0 2px 8px rgba(35,35,51,0.08);">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" style="font-size:20px;font-weight:700;color:#232333;padding-bottom:8px;">
+                  Your verification code
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="font-size:14px;line-height:22px;color:#6E7680;padding-bottom:28px;">
+                  Enter this code to sign in to your Link-Up account.
+                  It expires in 10&nbsp;minutes.
+                </td>
+              </tr>
+
+              <!-- OTP code -->
+              <tr>
+                <td align="center" style="padding-bottom:28px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="background-color:#E7F1FD;border:1px solid #c7dffa;border-radius:12px;padding:18px 32px;font-family:'SF Mono',SFMono-Regular,Consolas,'Courier New',monospace;font-size:32px;font-weight:700;letter-spacing:12px;color:#0E72ED;text-align:center;">{{otp_code}}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <tr>
+                <td align="center" style="font-size:13px;line-height:20px;color:#6E7680;">
+                  If you didn't request this code, you can safely ignore this
+                  email — your account is secure.
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td align="center" style="padding-top:24px;font-size:12px;line-height:18px;color:#9aa1a9;">
+            Link-Up &middot; One platform to connect<br />
+            This is an automated message — please don't reply.
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>

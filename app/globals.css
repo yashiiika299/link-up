@@ -8,14 +8,19 @@
   box-sizing: border-box;
 }
 
-/* ======== stream css overrides ======== */
+body {
+  background: #ffffff;
+  color: #232333;
+}
+
+/* ======== Stream SDK overrides — keep the in-meeting UI on Zoom's dark palette ======== */
 .str-video__call-stats {
   max-width: 500px;
   position: relative;
 }
 
 .str-video__speaker-layout__wrapper {
-  max-height: 700px;
+  max-height: calc(100vh - 130px);
 }
 
 .str-video__participant-details {
@@ -31,58 +36,64 @@
 }
 
 .str-video__participant-list {
-  background-color: #1c1f2e;
+  background-color: #2b2b2b;
   padding: 10px;
-  border-radius: 10px;
+  border-radius: 12px;
   color: white;
   height: 100%;
 }
 
-.str-video__call-controls__button {
-  height: 40px;
+.str-video__participant-view {
+  border-radius: 8px;
 }
 
-.glassmorphism {
-  background: rgba(255, 255, 255, 0.25);
+/* Zoom paints the active speaker's tile with a green border */
+.str-video__participant-view--speaking {
+  outline: 2px solid #23a455;
+}
+
+/* Presenter's own screen-share tile: shrink Stream's full-screen
+   "You are presenting" overlay into a floating Zoom-style pill so the
+   presenter can still see exactly what participants see. */
+.str-video__screen-share-overlay {
+  inset: auto;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: auto;
+  flex-direction: row;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-.glassmorphism2 {
-  background: rgba(18, 17, 17, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  padding: 8px 10px 8px 16px;
+  border-radius: 9999px;
+  z-index: 5;
 }
 
-/* ==== clerk class override ===== */
-
-.cl-providerIcon__github{
-   filter: invert(1);
+.str-video__screen-share-overlay > .str-video__icon {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
-.cl-userButtonPopoverActionButtonIcon {
-  color: white;
+.str-video__screen-share-overlay .str-video__screen-share-overlay__title {
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
 
-.cl-logoBox {
-  height: 40px;
-}
-.cl-dividerLine {
-  background: #252a41;
-  height: 2px;
-}
-
-.cl-socialButtonsIconButton {
-  border: 3px solid #565761;
+.str-video__screen-share-overlay .str-video__screen-share-overlay__button {
+  background: #e02828;
+  color: #fff;
+  border: none;
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  cursor: pointer;
 }
 
-.cl-internal-wkkub3 {
-  color: white;
+.str-video__screen-share-overlay .str-video__screen-share-overlay__button:hover {
+  background: #c21f1f;
 }
-.cl-userButtonPopoverActionButton {
-  color: white;
-}
-
-/* =============================== */
 
 @layer utilities {
   .flex-center {
@@ -92,9 +103,16 @@
   .flex-between {
     @apply flex justify-between items-center;
   }
-}
 
-/* animation */
+  /* Bottom-toolbar button in the meeting room — compact on phones */
+  .zoom-control {
+    @apply flex h-[50px] w-12 flex-col items-center justify-center gap-0.5 rounded-lg text-white hover:bg-white/10 transition-colors sm:h-[56px] sm:w-[68px] sm:gap-1;
+  }
+
+  .zoom-control-label {
+    @apply text-[9px] leading-none text-gray-200 sm:text-[11px];
+  }
+}
 
 .show-block {
   width: 100%;

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: linkup-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    envVars:
+      - key: STREAM_API_KEY
+        sync: false
+      - key: STREAM_API_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false # e.g. https://link-up.vercel.app
+      # For persistent data attach a Render disk and point SQLite at it:
+      # - key: DATABASE_URL
+      #   value: sqlite:////data/linkup.db

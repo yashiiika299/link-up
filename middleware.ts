@@ -1,17 +1,18 @@
-import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
+// Dashboard routes need a signed-in user. Meeting rooms and invite links stay
+// public so guests can join with just a display name (like Zoom).
 const protectedRoutes = createRouteMatcher([
-    '/',
-    '/upcoming',
-    '/previous',
-    '/recordings',
-    '/personal-room',
-    '/meeting(.*)'
-])
+  '/',
+  '/upcoming',
+  '/previous',
+  '/recordings',
+  '/personal-room',
+]);
 
 export default clerkMiddleware((auth, req) => {
-    if(protectedRoutes(req)) auth().protect();
-})
+  if (protectedRoutes(req)) auth().protect();
+});
 
 export const config = {
   matcher: [
@@ -20,4 +21,4 @@ export const config = {
     // Always run for API routes
     '/(api|trpc)(.*)',
   ],
-}
+};

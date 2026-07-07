@@ -34,3 +34,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python backend
+backend/.venv/
+backend/.env
+backend/*.db
+__pycache__/
+
+# local editor/agent tooling
+.claude/

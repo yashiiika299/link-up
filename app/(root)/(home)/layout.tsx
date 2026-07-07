@@ -1,34 +1,22 @@
-import React, { ReactNode } from 'react'
-import Navbar from '@/components/Navbar'
-import Sidebar from '@/components/Sidebar'
+import { ReactNode } from 'react';
 import { Metadata } from 'next';
 
+import TopNav from '@/components/TopNav';
+
 export const metadata: Metadata = {
-  title: "LinkUp",
-  description: "Video conferencing Web App",
-  icons:{
-    icon: '/icons/logo.svg'
-  }
+  title: 'Link-Up',
+  description: 'One platform to connect — video conferencing web app',
 };
 
 const HomeLayout = ({ children }: { children: ReactNode }) => {
   return (
-    <main className='relative'>
-      <Navbar />
-
-      <div className="flex">
-        <Sidebar />
-
-
-        <section className="flex min-h-screen flex-1 flex-col px-6 pb-6 pt-28 max-md:pb-14 sm:px-14">
-          <div className="w-full">
-            {children}
-          </div>
-        </section>
-
-      </div>
+    <main className="relative min-h-screen bg-white">
+      <TopNav />
+      <section className="mx-auto w-full max-w-6xl px-4 pb-16 pt-24 sm:px-8">
+        {children}
+      </section>
     </main>
-  )
-}
+  );
+};
 
-export default HomeLayout
+export default HomeLayout;

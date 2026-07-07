@@ -19,28 +19,25 @@ const config = {
     },
     extend: {
       colors: {
-        dark: {
-          1: '#1C1F2E',
-          2: '#161925',
-          3: '#252A41',
-          4: '#1E2757',
-        },
-        blue: {
-          1: '#0E78F9',
-        },
-        sky: {
-          1: '#C9DDFF',
-          2: '#ECF0FF',
-          3: '#F5FCFF',
-        },
-        orange: {
-          1: '#FF742E',
-        },
-        purple: {
-          1: '#830EF9',
-        },
-        yellow: {
-          1: '#F9A90E',
+        // Zoom design language
+        zoom: {
+          blue: '#0E72ED', // primary action blue
+          'blue-hover': '#0B5CCA',
+          'blue-light': '#E7F1FD',
+          orange: '#FF742E', // "New Meeting" tile
+          'orange-deep': '#F26D21',
+          text: '#232333',
+          sub: '#6E7680',
+          border: '#E4E4ED',
+          bg: '#F7F9FC',
+          // in-meeting dark surfaces
+          dark: '#242424',
+          darker: '#1A1A1A',
+          panel: '#2B2B2B',
+          control: '#3D3D3D',
+          red: '#E02828',
+          'red-hover': '#C21F1F',
+          green: '#23A455',
         },
       },
       keyframes: {
@@ -56,9 +53,6 @@ const config = {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-      },
-      backgroundImage: {
-        hero: "url('/images/hero-background.png')",
       },
     },
   },
