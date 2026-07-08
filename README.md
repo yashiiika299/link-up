@@ -6,6 +6,17 @@ Meeting ID or invite link, scheduling, a personal meeting room, live video
 meetings with screen sharing, in-meeting chat, cloud recording, and host
 controls — plus Login/Signup with Google.
 
+## Live Demo
+
+- **App (frontend):** https://link-up-orpin.vercel.app
+- **API (backend):** https://linkup-api-2pfj.onrender.com — health check at
+  `/api/health`, interactive docs at `/docs`
+
+> Sign in with Google or email to reach the dashboard. The backend runs on
+> Render's free tier, which sleeps after ~15 min of inactivity, so the first
+> request after an idle period can take ~30–50s to wake up (and reseeds the
+> sample data).
+
 ## Tech Stack
 
 | Layer      | Technology |
@@ -147,6 +158,10 @@ Design notes:
 
 ## Deployment
 
+**Currently deployed:** frontend on **Vercel** → https://link-up-orpin.vercel.app ·
+backend on **Render** → https://linkup-api-2pfj.onrender.com. The steps below
+reproduce that setup.
+
 ### Backend → Render (Docker)
 
 `backend/Dockerfile` and `render.yaml` are included.
@@ -155,7 +170,7 @@ Design notes:
    `backend/` (Docker runtime — it auto-detects the Dockerfile), or use the
    included `render.yaml` blueprint.
 2. Set environment variables: `STREAM_API_KEY`, `STREAM_API_SECRET`,
-   `FRONTEND_URL` (your Vercel URL, e.g. `https://link-up.vercel.app`).
+   `FRONTEND_URL` (your Vercel URL, e.g. `https://link-up-orpin.vercel.app`).
 3. SQLite persistence: attach a Render Disk (mount `/data`) and set
    `DATABASE_URL=sqlite:////data/linkup.db`. Without a disk the database
    resets on each deploy (fine for a demo — it reseeds automatically).
@@ -164,7 +179,7 @@ Design notes:
 
 1. Import the repo in Vercel (root = repository root).
 2. Environment variables:
-   - `NEXT_PUBLIC_API_URL` = your Render URL (e.g. `https://linkup-api.onrender.com`)
+   - `NEXT_PUBLIC_API_URL` = your Render URL (e.g. `https://linkup-api-2pfj.onrender.com`)
    - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`
    - `NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up`
 3. In the Clerk dashboard add your Vercel domain to allowed origins.
@@ -184,4 +199,5 @@ use the deployed domain.
   ended meetings cannot be re-joined (except the personal room).
 - Recordings take a short time to process on Stream's side before appearing
   on the Recordings page.
-- Search and Settings menus are visual placeholders.
+- The Search box in the navbar is a visual placeholder; the profile menu
+  (My Profile, Sign Out) is functional.
